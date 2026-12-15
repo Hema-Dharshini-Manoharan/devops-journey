@@ -8,7 +8,7 @@ echo "Uptime: $(uptime)"
 echo
 
 echo "----- Disk Usage -----"
-df -h
+df -h /
 echo
 
 echo "----- Memory Usage -----"
@@ -16,7 +16,7 @@ free -h
 echo
 
 echo "----- Top 5 memory process -----"
-ps -aux --sort=-%mem | head -6
+ps aux --sort=-%mem | head -6
 echo
 
 echo "----- Logged In Users Details -----"
@@ -24,5 +24,5 @@ w
 echo
 
 echo "----- System Load Average Details -----"
-top -c
+top -bn1 | head -15
 echo
