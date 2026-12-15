@@ -65,3 +65,50 @@ Flow: edit > `git add` > `git commit` > `git push`
 - `#devops-journey` did not render as a heading. Markdown needs a space: `# devops-journey`.
 - `>` overwrites a file, `>>` appends. Be careful with `>`.
 - Always run `git status` before committing.
+
+## 6. My doubts and answers
+
+**Q: What is Git and what is GitHub?**
+- Git is a version control tool on my laptop. It tracks every change as a commit so I can go back to any earlier version.
+- GitHub is a website that hosts Git repos online. Git = the tool, GitHub = the remote storage and collaboration site.
+
+**Q: Why start DevOps with Git?**
+- Terraform, Ansible, Dockerfiles, Kubernetes YAML and pipelines are all text files stored in Git.
+- CI/CD pipelines start when code is pushed to Git.
+- My GitHub repo works as my portfolio.
+
+**Q: Do I need GitHub Desktop?**
+- No. It does the same thing with buttons. Servers and CI runners have no GUI, so I use command-line Git inside WSL.
+
+**Q: Does DevOps work on Windows, Mac and Linux?**
+- Yes. The tools run on all three, but most DevOps targets (cloud servers, containers, Kubernetes) are Linux. On Windows I use WSL.
+
+**Q: Why not work as root?**
+- Root can change or delete anything without warning. I practise as a normal user (`devops`) and use `sudo` only when needed.
+
+**Q: Is it safe to add an SSH key to GitHub?**
+- Yes, if I add the PUBLIC key (`.pub`). It is like a lock I give GitHub.
+- The PRIVATE key never leaves my laptop. Never share it or commit it.
+
+**Q: `git init` vs `git clone`?**
+- `git init` turns a local folder into a repo. I then link it to GitHub with `git remote add origin`.
+- `git clone` downloads an existing GitHub repo and links it automatically.
+
+**Q: Why did `git push` say "Repository not found"?**
+- The repo did not exist on GitHub yet. Create the empty repo on the website first, then push.
+
+**Q: `>` vs `>>`?**
+- `>` overwrites the file. `>>` appends to the end. Be careful with `>`.
+
+**Q: `git add .` vs `git add FILE`?**
+- `git add FILE` stages one file, `git add .` stages everything changed.
+- Prefer `git add FILE` for small focused commits. Always run `git status` first so I don't commit secrets by accident.
+
+**Q: Why do README files end with `.md`?**
+- `.md` means Markdown. GitHub renders it with headings, bullets, bold and code blocks.
+- `README.md` is shown automatically as the front page of a repo.
+- Git itself does not care about extensions, so `.txt` also works. I use `.md` for notes I want to read on GitHub.
+
+**Q: Why `.gitkeep`?**
+- Git does not track empty folders. A placeholder file makes the folder non-empty.
+- `.gitkeep` is only a naming convention. Any file would work.
